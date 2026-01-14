@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm") version "2.2.20"
+    id("com.gradleup.shadow") version "9.3.1"
 }
 
 group = "com.github.iipanda"
@@ -11,6 +12,11 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
+    compileOnly(files("libs/HytaleServer.jar"))
+}
+
+tasks.shadowJar {
+    archiveClassifier.set("")
 }
 
 tasks.test {
